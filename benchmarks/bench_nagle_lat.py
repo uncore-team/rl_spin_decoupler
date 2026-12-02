@@ -9,7 +9,12 @@ runs a spin loop (50 ms), holds each action for an RL step (300 ms) and reports
 the LAT as the skeleton agent does. Each side then has at most one message in
 flight, so the median LAT should not depend on TCP_NODELAY.
 
-Usage: python benchmarks/bench_nagle_lat.py [--steps 40] [--csv out.csv]
+The agent picks up a new action only once per loop iteration, so a delay shorter
+than the loop period can be hidden. ``--period-ms 1`` runs the same check with a
+1 ms loop, fine enough to show a delay of the order of the delayed ACK (40 ms).
+
+Usage: python benchmarks/bench_nagle_lat.py [--steps 40] [--period-ms 50]
+       [--csv out.csv]
 """
 
 import argparse
@@ -37,6 +42,8 @@ def run_agent(agent):
         now = time.time()
         if state == "EXEC":
             if now - last_t >= RL_STEP:
+                # A real agent would read its sensors here; a dummy observation
+                # stands for them.
                 agent.stepSendObs([0.0] * 10, agenttime=now)
                 state = "READY"
         elif state == "READY":
@@ -44,15 +51,20 @@ def run_agent(agent):
             if command:
                 what, _ = command
                 if what == AgentSide.WhatToDo.REC_ACTION_SEND_OBS:
+                    # LAT: how long the previous action was applied.
                     agent.stepSendLastActDur(now - last_t)
+                    # A real agent would start applying the new action here
+                    # (e.g. publish it to the robot's motors).
                     last_t, state = now, "EXEC"
                 elif what == AgentSide.WhatToDo.RESET_SEND_OBS:
+                    # A real agent would reset its workspace here.
                     last_t, state = now, "RESET"
                 else:  # FINISH
                     return
         elif state == "RESET":
-            agent.resetSendObs([0.0] * 10, agenttime=now)
+            agent.resetSendObs([0.0] * 10, agenttime=now)  # dummy first observation
             state = "READY"
+        # A real agent would also re-apply the current action here, every tick.
         time.sleep(SPIN_PERIOD)
 
 
@@ -77,6 +89,8 @@ def measure(nodelay, steps):
         rl.resetGetObs(timeout=10.0)
         lats = []
         for _ in range(steps):
+            # A real learner would compute the action from the last observation
+            # (policy inference, training); it answers at once with a dummy one.
             lat, _, _, _ = rl.stepSendActGetObs(0, timeout=10.0)
             lats.append(lat * 1000)
         rl.stepExpFinished()
@@ -87,10 +101,18 @@ def measure(nodelay, steps):
 
 
 def main():
+    global SPIN_PERIOD
     parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     parser.add_argument("--steps", type=int, default=40)
+    parser.add_argument(
+        "--period-ms",
+        type=float,
+        default=SPIN_PERIOD * 1000,
+        help="period of the agent's loop in milliseconds",
+    )
     parser.add_argument("--csv", help="write the summary to this CSV file")
     args = parser.parse_args()
+    SPIN_PERIOD = args.period_ms / 1000
 
     print(f"# {environment()}, {args.steps} RL steps per row")
     print(f"# hold {RL_STEP * 1000:.0f} ms, agent loop {SPIN_PERIOD * 1000:.0f} ms")

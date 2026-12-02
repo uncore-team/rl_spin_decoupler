@@ -40,16 +40,20 @@ def measure(nodelay: bool, rounds: int):
         accepting.join()
 
         def agent():
+            # The agent's side of a step, with no time spent between messages:
+            # a real agent would apply the action and read its sensors before
+            # the observation, which is left out to time the transport alone.
             for _ in range(rounds):
-                client.readData(10.0)
-                client.sendData({"lat": 0.08})
-                client.sendData({"obs": [0.0] * 10, "rew": 0.0, "ato": 1.0})
+                client.readData(10.0)  # the action
+                client.sendData({"lat": 0.08})  # dummy LAT
+                client.sendData({"obs": [0.0] * 10, "rew": 0.0, "ato": 1.0})  # dummy
 
         worker = threading.Thread(target=agent)
         worker.start()
         times = []
         for _ in range(rounds):
             start = time.perf_counter()
+            # What RLSide.stepSendActGetObs() does: send the action, read LAT and obs.
             server.sendData({"stepkind": "step", "action": 1})
             server.readData(10.0)
             server.readData(10.0)

@@ -46,7 +46,7 @@ def run_learner(port, steps, think):
     rl.resetGetObs(timeout=10.0)
     for _ in range(steps):
         time.sleep(think)  # stands for the policy and the update
-        rl.stepSendActGetObs(0, timeout=10.0)
+        rl.stepSendActGetObs(0, timeout=10.0)  # dummy action; the reply is not used
     rl.stepExpFinished()
 
 
@@ -63,6 +63,8 @@ def run_agent(port, coupled):
                 time.sleep(0.0005)  # waiting for the action; the loop does not run
             else:
                 if started:
+                    # One control tick: a real agent would read its sensors and
+                    # re-apply the action in force here.
                     ticks.append(time.perf_counter())
                 time.sleep(CONTROL_PERIOD)
             continue
@@ -70,15 +72,19 @@ def run_agent(port, coupled):
         if what == AgentSide.WhatToDo.FINISH:
             return ticks
         if what == AgentSide.WhatToDo.RESET_SEND_OBS:
+            # A real agent would reset its workspace here; the observation is a dummy.
             agent.resetSendObs([0.0], agenttime=time.perf_counter())
             started = True
             last_report = time.perf_counter()
         else:  # a new action: hold it for RL_STEP_PERIOD, then report
             agent.stepSendLastActDur(time.perf_counter() - last_report)
             last_report = time.perf_counter()
+            # A real agent would start applying the new action here.
             while time.perf_counter() - last_report < RL_STEP_PERIOD:
+                # One control tick: read sensors and re-apply the action.
                 ticks.append(time.perf_counter())
                 time.sleep(CONTROL_PERIOD)
+            # A real agent would build the observation from its sensors here.
             agent.stepSendObs([0.0], agenttime=time.perf_counter())
             last_report = time.perf_counter()
 
@@ -117,10 +123,13 @@ def measure_sb3_subproc(think, steps):
             return np.zeros(1, dtype=np.float32), {}
 
         def step(self, action):
+            # A real environment would start applying ``action`` here.
             start = time.perf_counter()
             while time.perf_counter() - start < RL_STEP_PERIOD:
+                # One control tick: read sensors and re-apply the action.
                 self.ticks.append(time.perf_counter())
                 time.sleep(CONTROL_PERIOD)
+            # Dummy observation and reward, built from the sensors in a real one.
             return np.zeros(1, dtype=np.float32), 0.0, False, False, {}
 
         def get_ticks(self):
@@ -134,7 +143,7 @@ def measure_sb3_subproc(think, steps):
         vec.reset()
         for _ in range(steps):
             time.sleep(think)  # stands for the policy and the update
-            vec.step(np.zeros(1, dtype=np.int64))
+            vec.step(np.zeros(1, dtype=np.int64))  # dummy action
         ticks = vec.env_method("get_ticks")[0]
     finally:
         vec.close()
