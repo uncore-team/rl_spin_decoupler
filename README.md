@@ -8,7 +8,7 @@
 
 Documentation: https://uncore-team.github.io/rl_spin_decoupler/
 
-RL Spin Decoupler synchronizes a reinforcement-learning algorithm (for instance one
+RL Spin Decoupler synchronizes a reinforcement-learning algorithm (for instance, one
 from [Stable-Baselines3](https://stable-baselines3.readthedocs.io/en/master/)) with
 an agent, real or simulated, that observes and acts in a different process.
 
@@ -128,7 +128,7 @@ keepalive detects a silent network drop in about 8 s. See
 
 ## Benchmarks
 
-[`benchmarks/`](benchmarks/README.md) has two scripts that reproduce the timing claims: a
+[`benchmarks/`](benchmarks/README.md) has three scripts that reproduce the timing claims: a
 protocol step takes 0.14 ms instead of 44 ms thanks to `TCP_NODELAY`, and a decoupled
 agent keeps its control loop period while the learner takes up to 200 ms per decision,
 where a coupled agent stalls for that long. See also the
