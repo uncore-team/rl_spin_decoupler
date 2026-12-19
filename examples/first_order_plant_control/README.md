@@ -6,7 +6,8 @@ no dependencies besides the package, so it is the quickest way to see the protoc
 working.
 
 ```
- rl_side_fopcontrol.py  <--- TCP :49054 ---  agent_side_fopcontrol.py
+     RL SIDE                                          AGENT SIDE
+ rl_side_fopcontrol.py  <--- TCP :49054 --->  agent_side_fopcontrol.py
  (targets, reward)                           (50 Hz loop, plant x' = x + a(u - x))
 ```
 
@@ -57,7 +58,3 @@ time, the observation and the reward. The episode ends after `--steps` actions o
 when the plant state is within 0.05 of zero. The agent prints
 `[AGENT] finish command received`.
 
-## References
-
-- [Main README](../../README.md)
-- [LunarLander example](../lunar_lander/README.md), a larger one with PPO
