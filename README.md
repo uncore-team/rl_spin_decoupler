@@ -48,7 +48,8 @@ it. To install the optional RL packages listed in `requirements.txt`, run
 
 ## Quick start
 
-Start the RL side first, because it listens, and the agent second.
+The process always runs the RL side first, and then the agent side. These code snippets sketch a simple setup with a RL environment wrapper in one process and the control loop of a robot or simulator in another. The RL process owns the server socket and blocks until the agent connects. The agent polls the socket on every iteration and carries on with its own work when the
+RL side has sent nothing.
 
 ```python
 # RL process
@@ -78,12 +79,26 @@ while True:
     elif what == AgentSide.WhatToDo.FINISH:
         break
 ```
+### Order of execution
 
-[`skeleton_rl_side.py`](skeleton_rl_side.py) and
-[`skeleton_agent_side.py`](skeleton_agent_side.py) are templates of a complete
+1. Start the RL process, so the server socket exists.
+2. Start the agent process, which connects to it.
+3. Call ``resetGetObs()`` on the RL side.
+4. Call ``stepSendActGetObs(action)`` for each RL step.
+5. Call ``stepExpFinished()`` once, when learning is over.
+
+### Why the timing values matter
+
+The two processes do not share a notion of time, and the library keeps their clocks
+apart. ``LAT`` is how long the previous action really lasted on the agent, ``ATO`` is
+when the agent sampled the observation, and ``t_wall`` is something the RL code can add
+to record when the answer arrived locally.
+
+### Templates
+We provide two python templates ([`skeleton_rl_side.py`](skeleton_rl_side.py) and
+[`skeleton_agent_side.py`](skeleton_agent_side.py)) of a complete
 integration: a Gym-style environment on the RL side, and a control loop with its state
-machine on the agent side. The [tutorial](docs/tutorial.rst) walks through the same
-cycle.
+machine on the agent side. 
 
 ## Examples
 
@@ -114,7 +129,7 @@ is that wrapper (it needs `pip install gymnasium`; the core module does not). A 
 subclasses it and overrides `compute_reward()`, and optionally `parse_payload()`,
 `is_terminated()` and `is_truncated()`. `step()` returns the timing values of the
 protocol in `info`. The [LunarLander example](examples/lunar_lander/rl_side_lunarlander.py)
-is a complete use. With `reconnect=True` the environment survives a lost connection (see
+shows a full run. With `reconnect=True` the environment survives a lost connection (see
 below).
 
 ## Connection loss
