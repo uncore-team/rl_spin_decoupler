@@ -1,6 +1,7 @@
 # Examples
 
-Every example runs two real processes, an RL side and an agent side, joined by the
+The examples are grouped in four families, from the simplest to the most complex: FirstOrder, LunarLander, simulated Burger and real Burger.
+Every example runs two real processes, an RL side and an agent side, connected by the
 decoupler's socket. Most of them have a `run_demo.sh` that starts the whole stack and
 stops it when the run is over.
 
@@ -29,7 +30,7 @@ pip install -r examples/lunar_lander/requirements.txt
 ./examples/lunar_lander/run_demo.sh
 ```
 
-To start the two processes by hand, RL side first:
+To launch both processes manually, remember to run RL side first:
 
 ```bash
 python examples/lunar_lander/rl_side_lunarlander.py
