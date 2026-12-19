@@ -6,7 +6,7 @@ no dependencies besides the package, so it is the quickest way to see the protoc
 working.
 
 ```
- rl side                                     agent side
+ RL side                                     agent side
  rl_side_fopcontrol.py  <--- TCP :49054 ---  agent_side_fopcontrol.py
  (targets, reward)                           (50 Hz loop, plant x' = x + a(u - x))
 ```
