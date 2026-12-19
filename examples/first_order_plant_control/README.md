@@ -7,7 +7,7 @@ working.
 
 ```
      RL SIDE                                          AGENT SIDE
- rl_side_fopcontrol.py  <--- TCP :49054 --->  agent_side_fopcontrol.py
+ rl_side_fopcontrol.py  <--- TCP :49054 ---  agent_side_fopcontrol.py
  (targets, reward)                           (50 Hz loop, plant x' = x + a(u - x))
 ```
 
