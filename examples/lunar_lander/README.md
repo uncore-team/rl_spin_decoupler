@@ -20,15 +20,6 @@ The example is about the decoupling and not about solving LunarLander. The RL-si
 reward in `reward.py` is an approximation written for the demonstration, not
 Gymnasium's own.
 
-Everything starts with one script:
-
-```bash
-./examples/lunar_lander/run_demo.sh
-```
-
-It trains for 1024 steps (about 3 minutes), prints the mean latency of a short rollout,
-saves the model and stops.
-
 ## Installation
 
 ```bash
@@ -54,6 +45,17 @@ The script starts the RL side, waits until it listens, and starts the agent. The
 of each is shown with a prefix and kept in a log directory whose path is printed at the
 end. When training finishes the RL side saves the model and tells the agent to stop,
 and the script exits. Ctrl+C stops it earlier.
+
+If you run the example in two terminals, remember to launch RL side first:
+
+```bash
+python examples/lunar_lander/rl_side_lunarlander.py --device cpu
+python examples/lunar_lander/agent_side_lunarlander.py [--render]
+```
+
+Both accept `--help`. The RL side trains for 20 000 steps by default, which is a
+demonstration; solving LunarLander usually takes around a million steps and tuned
+hyperparameters.
 
 ### Options
 
@@ -122,19 +124,6 @@ The agent runs two nested loops on the wall clock. A fast one (`--control-period
 80 ms) decides when to send the next observation, so each RL action lasts about 8
 physics steps. The RL side thus sees a delayed, lower-rate view of a system that keeps
 running.
-
-## Running the pieces by hand
-
-In two terminals, RL side first because it listens:
-
-```bash
-python examples/lunar_lander/rl_side_lunarlander.py --device cpu
-python examples/lunar_lander/agent_side_lunarlander.py [--render]
-```
-
-Both accept `--help`. The RL side trains for 20 000 steps by default, which is a
-demonstration; solving LunarLander usually takes around a million steps and tuned
-hyperparameters.
 
 ## Files
 
