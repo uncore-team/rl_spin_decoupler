@@ -143,11 +143,7 @@ keepalive detects a silent network drop in about 8 s. See
 
 ## Benchmarks
 
-[`benchmarks/`](benchmarks/README.md) has three scripts that reproduce the timing claims: a
-protocol step takes 0.14 ms instead of 44 ms thanks to `TCP_NODELAY`, and a decoupled
-agent keeps its control loop period while the learner takes up to 200 ms per decision,
-where a coupled agent stalls for that long. See also the
-[related work](docs/related-work.rst).
+[`benchmarks/`](benchmarks/README.md) offers three scripts regarding the timing claims of the library: how long does one protocol step take (`bench_transport.py`), how the agent's control loop keep its rate while the learner computes (`bench_decoupling.py`), and how TCP_NODELAY change the LAT in the loop of the TurtleBot3 example (`bench_nagle_lat.py`). See also the [related work](docs/related-work.rst).
 
 ## Development
 
