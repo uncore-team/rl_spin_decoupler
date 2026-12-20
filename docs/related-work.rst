@@ -8,7 +8,7 @@ checked against the final bibliography.
 Environment interfaces and learning libraries
 ---------------------------------------------
 
-Gymnasium [Towers2024]_ defines the ``reset()``/``step()`` interface that most RL
+Gymnasium [Towers2025]_ defines the ``reset()``/``step()`` interface that most RL
 libraries consume, and Stable-Baselines3 [Raffin2021]_ provides the algorithms used in
 the examples. Both assume that the environment lives in the learner's process and
 advances only when ``step()`` is called. That fits a simulator that the learner owns,
@@ -58,13 +58,12 @@ Position
 In short, the library provides three things together: the Gymnasium-compatible learner
 side, an agent side whose loop is never blocked by the learner, and the timing values
 in the protocol. Each exists elsewhere in some form. The combination, in a package with
-no mandatory dependencies, is what the examples and the benchmarks
-(:doc:`benchmarks`) exercise.
+no mandatory dependencies, is what the examples and the `benchmarks <benchmarks.rst>`_ exercise.
 
 References
 ----------
 
-.. [Towers2024] M. Towers et al. Gymnasium: A standard interface for reinforcement
+.. [Towers2025] M. Towers et al. Gymnasium: A standard interface for reinforcement
    learning environments. arXiv:2407.17032, 2024.
 .. [Raffin2021] A. Raffin et al. Stable-Baselines3: Reliable reinforcement learning
    implementations. Journal of Machine Learning Research 22(268), 2021.
