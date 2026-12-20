@@ -86,13 +86,7 @@ Code and comments:
 
 READMEs:
 
-- Start with the name of the thing as a title, then one or two paragraphs saying
-  what it is and how it relates to the other examples. Next come, as far as they
-  apply: Installation, Running (with Options and Timeouts), How it works, Files,
-  Notes and References.
 - Show commands from the repository root, with paths relative to it.
-- Use a table only for parameters (name, default, meaning). Everything else is
-  prose or a plain list.
 - Write plainly. No bold for emphasis, no emoji, no marketing words ("robust",
   "seamless", "powerful"), and no dashes standing in for commas or parentheses.
   Give numbers, file names and commands rather than adjectives.
