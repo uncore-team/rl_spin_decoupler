@@ -53,9 +53,7 @@ al., 2026). The released package extends that work in the following ways.
    LunarLander and Burger examples use it; the first-order plant example, which has no
    Gymnasium environment, does not.
 
-10. Benchmarks. Two scripts reproduce the timing claims: the cost of a step with and
-    without `TCP_NODELAY`, and the regularity of the agent's control loop against the
-    time the learner needs, coupled and decoupled.
+10. Benchmarks. Three scripts regarding the timing claims of the library: how long does one protocol step take, how the agent's control loop keep its rate while the learner computes, and how TCP_NODELAY change the LAT in the loop of the TurtleBot3 example.
 
 11. Transport hardening. Frames carry a header with a magic number and a protocol
     version, so a foreign peer or a mismatched release fails with a clear message. The
