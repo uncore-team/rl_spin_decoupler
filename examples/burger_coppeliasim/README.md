@@ -22,15 +22,6 @@ physics simulator in place of a Gym environment. The model trained here is the o
 [`burger_real`](../burger_real/README.md) runs on a real robot and
 [`burger_real_sim`](../burger_real_sim/README.md) on a simulated one.
 
-One script starts everything:
-
-```bash
-./examples/burger_coppeliasim/run_demo.sh
-```
-
-It opens CoppeliaSim with its GUI, loads the arena, starts the RL side and the agent,
-trains for 2000 steps (about 7 minutes on a laptop) and saves the model.
-
 ## Installation
 
 Tested on Ubuntu 22.04 under WSL2 with CoppeliaSim Edu 4.10. ROS2 is not needed.
@@ -53,6 +44,9 @@ yourself, start it from a shell where the virtualenv is active, or the scene fai
 CoppeliaSim.
 
 ## Running
+
+One script starts everything: it opens CoppeliaSim with its GUI, loads the arena, starts the RL side and the agent,
+trains for 2000 steps (about 7 minutes on a laptop) and saves the model.
 
 ```bash
 ./examples/burger_coppeliasim/run_demo.sh                    # 2000 steps
