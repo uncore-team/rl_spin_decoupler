@@ -146,7 +146,7 @@ keepalive detects a silent network drop in about 8 s. See
 [`benchmarks/`](benchmarks/README.md) offers three scripts regarding the timing claims of the library: how long does one protocol step take (`bench_transport.py`), how the agent's control loop keep its rate while the learner computes (`bench_decoupling.py`), and how TCP_NODELAY change the LAT in the loop of the TurtleBot3 example (`bench_nagle_lat.py`). See also the [related work](docs/related-work.rst).
 
 ## Development
-Thank you for making RL Spin Decoupler better. Here you have some hints for cloning, testing, linting and documenting your contribution.
+Thank you for improving RL Spin Decoupler. Here you have some hints for cloning, testing, linting and documenting your contribution.
 ```bash
 pip install -e ".[dev]"
 pytest                                    # tests, with a 95 % coverage gate
