@@ -57,6 +57,7 @@ from spindecoupler import RLSide
 
 rl = RLSide(port=49054, verbose=True)   # waits 60 s for the agent (accept_timeout)
 obs, ato = rl.resetGetObs()
+# RL side gets the LAT (last time observation), the next observation, the reward and the ATO (agent's time observation)
 lat, obs, rew, ato = rl.stepSendActGetObs({"move": "left"})
 rl.stepExpFinished()
 ```
@@ -121,6 +122,8 @@ everything:
 
 In the LunarLander and Burger examples the agent only transports observations and
 timing, while reward and the task-level end of the episode are computed on the RL side.
+
+All the examples run on Ubuntu 22.04 and Windows WSL with Ubuntu 22.04.
 
 ## Gymnasium environment
 
